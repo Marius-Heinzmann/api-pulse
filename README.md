@@ -23,3 +23,17 @@ PYTHONPATH=src python3 -m api_pulse.cli --version
 
 # Run without URLs (exits with code 1 and a helpful message)
 PYTHONPATH=src python3 -m api_pulse.cli
+```
+
+## Running Tests
+
+```bash
+PYTHONPATH=src pytest
+```
+
+## Roadmap
+
+- [ ] Check API URLs via HTTP (`urllib`) and report status codes
+- [ ] Measure response latency in milliseconds
+- [ ] Add GitHub Actions CI workflow
+- [ ] Tag `v0.1.0` release
