@@ -1,5 +1,6 @@
 import argparse
 from api_pulse import __version__
+from api_pulse.checker import check_url
 
 def build_parser():
     parser = argparse.ArgumentParser(prog="api-pulse", description="Simple API health monitor")
@@ -16,7 +17,15 @@ def main(argv: list[str] | None = None) -> int:
      print("No URL provided. Pass one or more URLs to check.")
      return 1
   else:
-    return 0
+    has_failure = False
+    for url in args.urls:
+      result = check_url(url)
+      status = "OK" if result.ok else "FAIL"
+      error_suffix = f" ({result.error})" if result.error else ""
+      print(f"[{status}] [{result.url}] ({result.status_code}, {result.latency_ms} ms){error_suffix}")
+      if not result.ok:
+         has_failure = True
+  return 1 if has_failure else 0
 
 
 if __name__ == "__main__":
