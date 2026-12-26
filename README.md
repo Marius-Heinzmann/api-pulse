@@ -1,5 +1,7 @@
 # api-pulse
 
+[![CI](https://github.com/Marius-Heinzmann/api-pulse/actions/workflows/ci.yml/badge.svg)](https://github.com/Marius-Heinzmann/api-pulse/actions/workflows/ci.yml)
+
 A lightweight Python CLI tool to check API health and availability using only the Python standard library at runtime.
 
 ## Current Status
@@ -41,5 +43,5 @@ PYTHONPATH=src pytest -v
 - [x] Measure response latency in milliseconds
 - [x] Tag `v0.1.0` release
 - [ ] Add `pyproject.toml` for editable installs (optional convenience)
-- [ ] Add GitHub Actions CI workflow
+- [x] Add GitHub Actions CI workflow
 - [ ] Add JSON output and timeout options (`v0.2.0`)
