@@ -1,5 +1,6 @@
 from api_pulse import checker
 from urllib import error
+from api_pulse.checker import check_url
 
 class _DummyResponse:
     def __init__(self, status: int) -> None:
@@ -60,3 +61,26 @@ def test_check_url_url_error(monkeypatch) -> None:
     assert result.status_code is None
     assert result.error == "Name or service not known"
     assert result.latency_ms is not None
+
+def test_check_url_passes_timeout(monkeypatch):
+    captured = {}
+
+    class DummyResponse:
+        status = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, exc_type, exc, tb):
+            return False
+
+    def fake_urlopen(req, timeout=None):
+        captured["timeout"] = timeout
+        return DummyResponse()
+
+    monkeypatch.setattr("api_pulse.checker.request.urlopen", fake_urlopen)
+
+    result = check_url("https://example.com", timeout=1.5)
+
+    assert result.ok is True
+    assert captured["timeout"] == 1.5
