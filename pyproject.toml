@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "api-pulse"
+version = "0.1.0"
+description = "A lightweight Python CLI tool to check API health and availability."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+api-pulse = "api_pulse.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
